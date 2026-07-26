@@ -1,9 +1,9 @@
 ---
-layout: ../../layouts/MarkdownPostLayout.astro
 title: Composite scores in Rheumatology
 author: Simon Steiger
 pubDate: 2024-06-03
 tags: ["rheumatology", "measurement"]
+group: writing
 draft: true
 description: >
     Composite scores are wide-spread measurement tools to capture disease activity.

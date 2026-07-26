@@ -4,13 +4,14 @@ import { openAlexLoader } from "./loaders/openalex";
 import { AUTHOR_ORCID } from "./config";
 
 const posts = defineCollection({
-  loader: glob({ pattern: "*.{md,mdx}", base: "./src/pages/posts" }),
+  loader: glob({ pattern: "*.{md,mdx}", base: "./src/content/posts" }),
   schema: z.object({
     title: z.string(),
     author: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
     tags: z.array(z.string()),
+    group: reference("groups"),
     draft: z.boolean().optional(),
   }),
 });

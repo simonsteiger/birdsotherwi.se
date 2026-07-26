@@ -1,9 +1,9 @@
 ---
-layout: ../../layouts/MarkdownPostLayout.astro
 title: K-means from scratch
 author: Simon Steiger
 pubDate: 2023-11-02
 tags: ["julia", "clustering"]
+group: writing
 draft: true
 #subtitle: >
 #    A step-by-step walkthrough of a simple clustering algorithm
