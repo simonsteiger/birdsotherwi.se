@@ -1,0 +1,37 @@
+---
+import EntryCard from "./EntryCard.astro";
+import type { Entry } from "../utils/entries";
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<div class="post-grid">
+  {entries.map((entry) => (
+    <EntryCard
+      url={entry.url}
+      title={entry.title}
+      description={entry.description}
+      tags={entry.tags}
+      pubDate={entry.pubDate}
+    />
+  ))}
+</div>
+
+<style>
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .post-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

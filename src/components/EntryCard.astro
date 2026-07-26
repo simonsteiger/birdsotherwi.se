@@ -1,0 +1,118 @@
+---
+interface Props {
+  url: string;
+  title: string;
+  description: string;
+  tags: string[];
+  pubDate?: Date;
+}
+
+const { url, title, description, tags = [], pubDate } = Astro.props;
+
+const isExternal = url.startsWith("http");
+
+const formattedDate = pubDate?.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+---
+
+<a
+  href={url}
+  class="card"
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+>
+  <span class="title">{title}</span>
+  {pubDate && (
+    <time class="date" datetime={pubDate.toISOString()}>{formattedDate}</time>
+  )}
+  <span class="description">{description}</span>
+  <div class="tags">
+    {tags.map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+</a>
+
+<style>
+  .card {
+    display: block;
+    border: 1px solid #ddd;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.1s;
+  }
+
+  .card:hover {
+    background-color: #f7f7f7f7;
+  }
+
+  :global(.dark) .card {
+    border-color: #444;
+  }
+
+  :global(.dark) .card:hover {
+    background-color: #35373B;
+  }
+
+  .title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .date {
+    display: block;
+    font-size: 0.78rem;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  :global(.dark) .date {
+    color: #999;
+  }
+
+  .description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.82rem;
+    color: #555;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  :global(.dark) .description {
+    color: #999;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    background: #f0f0f0; /* filled pill — approved in design mockup; tags are not links */
+    font-family: "JuliaMono-Light", monospace;
+    color: #444;
+  }
+
+  .card:hover .tag {
+    background: #e0e0e0;
+  }
+
+  :global(.dark) .card:hover .tag {
+    background: #555;
+  }
+
+  :global(.dark) .tag {
+    background: #35373b;
+    color: #ccc;
+  }
+</style>
