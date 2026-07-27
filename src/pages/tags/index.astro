@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
+import { getEntries } from "../../utils/entries";
 
-const posts = await getCollection("posts", ({ data }) => !data.draft);
-const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+const entries = await getEntries();
+const tags = [...new Set(entries.flatMap((entry) => entry.tags))];
 const pageTitle = "Tags Index";
 ---
 

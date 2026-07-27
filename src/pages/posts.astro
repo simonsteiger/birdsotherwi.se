@@ -1,126 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PostCard from "../components/PostCard.astro";
-import NotebookCard from "../components/NotebookCard.astro";
+import CardGrid from "../components/CardGrid.astro";
 import { getCollection } from "astro:content";
+import { getEntries } from "../utils/entries";
 
-const posts = (await getCollection("posts"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const entries = await getEntries();
+
+const sections = (await getCollection("groups"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((group) => ({
+    title: group.data.title,
+    intro: group.data.intro,
+    entries: entries.filter((entry) => entry.group === group.id),
+  }))
+  .filter((section) => section.entries.length > 0);
 
 const pageTitle = "Posts";
 ---
 
 <BaseLayout pageTitle={pageTitle}>
   <p>
-    The entries under Writing aim to be more narrative posts while those under Notebooks are more focused on code.
+    The entries under Writing aim to be more narrative posts while the others are more focused on code.
   </p>
-  <h2>Writing</h2>
-  <p>A mix of Julia, R and rheumatology.</p>
-  <div class="post-grid">
-    {posts.map((post) => (
-      <PostCard
-        url={`/posts/${post.id}`}
-        title={post.data.title}
-        pubDate={post.data.pubDate}
-        tags={post.data.tags}
-      />
-    ))}
-  </div>
-  <h2>Notebooks</h2>
-  <p>Richard McElreath's statistical rethinking online lectures in Julia:</p>
-  <div class="post-grid">
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/a04_homework"
-      title="Rethinking 2026: Lecture A04"
-      description="Solutions to the homework assignment."
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/a05_homework"
-      title="Rethinking 2026: Lecture A05"
-      description="Solutions to the homework assignment."
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/b01_homework"
-      title="Rethinking 2026: Lecture B01"
-      description="Solutions to the homework assignment."
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/02_globetossing"
-      title="Lecture 2: The Garden of Forking Paths"
-      description="Learn to simulate data and think Bayesian"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/03_geocentric.html"
-      title="Lecture 3: Geocentric Models"
-      description="Practice the Bayesian workflow"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/04_categories.html"
-      title="Lecture 4: Categories and Curves"
-      description="Work with categorical predictors"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/05_confounds.html"
-      title="Lecture 5: Elemental Confounds"
-      description="Learn about confounding"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/statistical_rethinking/06_docalculus.html"
-      title="Lecture 6: Good and Bad Controls"
-      description="Avoid biased estimates with do calculus"
-      tags={["julia", "bayes"]}
-    />
-  </div>
-  <p>
-    <br>
-    Some <a href="https://turinglang.org" target="_blank">Turing.jl</a> models:
-  </p>
-  <div class="post-grid">
-    <NotebookCard
-      url="https://learnbayes.se/julia/linearregression.html"
-      title="Linear regression"
-      description="Get started using Turing.jl"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/metaanalysis.html"
-      title="Meta Analysis"
-      description="The Bayesian perspective on meta analysis"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/hmm.html"
-      title="Hidden Markov Models"
-      description="A showcase of Julia's extensibility"
-      tags={["julia", "bayes"]}
-    />
-    <NotebookCard
-      url="https://learnbayes.se/julia/gps.html"
-      title="Gaussian Processes"
-      description="A ground-up intro to GPs plus Turing examples"
-      tags={["julia", "bayes"]}
-    />
-  </div>
-  <style>
-    .post-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    @media (max-width: 900px) {
-      .post-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  {sections.map((section) => (
+    <>
+      <h2>{section.title}</h2>
+      <p>{section.intro}</p>
+      <CardGrid entries={section.entries} />
+    </>
+  ))}
 </BaseLayout>

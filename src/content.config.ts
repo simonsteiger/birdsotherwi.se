@@ -9,7 +9,7 @@ const posts = defineCollection({
     title: z.string(),
     author: z.string(),
     description: z.string(),
-    pubDate: z.coerce.date(),
+    pubDate: z.coerce.date().optional(),
     tags: z.array(z.string()),
     group: reference("groups"),
     draft: z.boolean().optional(),
