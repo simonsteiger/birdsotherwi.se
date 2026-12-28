@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ActivityList from "../components/ActivityList.astro";
+import { getActivitiesNewestFirst } from "../utils/activity";
 import { Code } from "astro:components";
+
+const recentActivities = (await getActivitiesNewestFirst()).slice(0, 5);
 const pageTitle = "Hello there!";
 ---
 
@@ -23,6 +27,11 @@ const pageTitle = "Hello there!";
         </div>
         <div class="hover-image"></div>
     </div>
+    <section class="recent">
+        <h3>Some things I've done recently...</h3>
+        <ActivityList activities={recentActivities} />
+        <a class="history-button" href="/history/">All entries</a>
+    </section>
     <div style="display: inline-block">
         <h2>License</h2>
         <p>
@@ -83,6 +92,37 @@ const pageTitle = "Hello there!";
     margin-bottom: 0rem;
     align-items: flex-start;
 }
+
+    .recent {
+        margin: 1rem 0 2rem;
+    }
+
+    .recent h2 {
+        margin-bottom: 1rem;
+    }
+
+    .history-button {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid #ddd;
+        font-size: 0.9rem;
+        font-weight: 400;
+        text-decoration: none;
+    }
+
+    .history-button:hover {
+        background-color: #f7f7f7;
+        color: inherit;
+    }
+
+    :global(.dark) .history-button {
+        border-color: #444;
+    }
+
+    :global(.dark) .history-button:hover {
+        background-color: #35373b;
+    }
 
     .hover-image {
         min-width: 200px;
