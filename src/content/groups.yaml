@@ -1,0 +1,12 @@
+- id: writing
+  title: Writing
+  intro: A mix of Julia, R and rheumatology.
+  order: 1
+- id: rethinking
+  title: Statistical Rethinking
+  intro: Richard McElreath's statistical rethinking online lectures in Julia.
+  order: 2
+- id: turing
+  title: Turing.jl models
+  intro: Some Turing.jl models.
+  order: 3

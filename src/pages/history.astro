@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ActivityList from "../components/ActivityList.astro";
+import { getActivitiesNewestFirst } from "../utils/activity";
+
+const activities = await getActivitiesNewestFirst();
+const years = [...new Set(activities.map(({ data }) => data.date.getUTCFullYear()))];
+---
+
+<BaseLayout pageTitle="History">
+  {years.map((year) => (
+    <>
+      <h2>{year}</h2>
+      <ActivityList
+        activities={activities.filter(({ data }) => data.date.getUTCFullYear() === year)}
+      />
+    </>
+  ))}
+</BaseLayout>

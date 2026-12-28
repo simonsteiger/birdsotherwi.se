@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  activities: CollectionEntry<"activity">[];
+}
+
+const { activities } = Astro.props;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<ol>
+  {activities.map(({ data }) => (
+    <li>
+      <a href={data.url} target="_blank" rel="noopener noreferrer">
+        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+        <span>{data.title}</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    border-top: 1px solid #ddd;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.8rem 0.5rem;
+    border-bottom: 1px solid #ddd;
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  a:hover {
+    background-color: #f7f7f7;
+    color: inherit;
+  }
+
+  time {
+    font-family: "JuliaMono-Light", monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: #666;
+  }
+
+  :global(.dark) ol,
+  :global(.dark) a {
+    border-color: #444;
+  }
+
+  :global(.dark) a:hover {
+    background-color: #35373b;
+  }
+
+  :global(.dark) time {
+    color: #aaa;
+  }
+
+  @media (max-width: 500px) {
+    a {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>
