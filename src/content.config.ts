@@ -54,4 +54,13 @@ const notebooks = defineCollection({
   }),
 });
 
-export const collections = { posts, notebooks, groups, publications };
+const activity = defineCollection({
+  loader: file("src/content/activity.yaml"),
+  schema: z.object({
+    title: z.string(),
+    url: z.string().url(),
+    date: z.coerce.date(),
+  }),
+});
+
+export const collections = { posts, notebooks, groups, publications, activity };

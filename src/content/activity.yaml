@@ -1,0 +1,24 @@
+- id: wren-mcmcprogress
+  title: "Wren: how-to guide for tracking MCMC progress"
+  url: https://juliabayes.org/Wren.jl/stable/howtos/mcmcprogress/
+  date: 2026-12-20
+
+- id: wren-tracked-quantities
+  title: "Wren: A tutorial on tracked quantities"
+  url: https://juliabayes.org/Wren.jl/stable/howtos/tracked-quantities/
+  date: 2026-12-06
+
+- id: announcing-wren
+  title: "Wren: A new probabilistic programming language"
+  url: https://juliabayes.org/news/posts/2026-12-01-announcing-wren/
+  date: 2026-12-01
+
+- id: workflow-workshop
+  title: Bayesian workflow workshop at KI
+  url: https://learnbayes.se/events/workflow-workshop/
+  date: 2026-11-26
+
+- id: wren-custom-distributions
+  title: "Wren: how-to guide on custom distributions"
+  url: https://juliabayes.org/Wren.jl/stable/howtos/custom-distributions/
+  date: 2026-10-30

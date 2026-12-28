@@ -3,7 +3,11 @@ import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Social from "../components/Social.astro";
 import Footer from "../components/Footer.astro";
+import ActivityList from "../components/ActivityList.astro";
+import { getActivitiesNewestFirst } from "../utils/activity";
 import "../styles/global.css";
+
+const recentActivities = (await getActivitiesNewestFirst()).slice(0, 5);
 ---
 
 <html lang="en">
@@ -40,6 +44,11 @@ import "../styles/global.css";
             </div>
             <div class="hover-image mt-6"></div>
         </div>
+        <section class="recent">
+            <h2>What I've done recently (mostly not work)</h2>
+            <ActivityList activities={recentActivities} />
+            <a class="history-button" href="/history/">Full history</a>
+        </section>
         <Footer />
     </body>
 </html>
@@ -51,10 +60,46 @@ import "../styles/global.css";
         flex: 1 auto;
         align-items: center;
         justify-content: center;
+        padding-top: 6rem;
     }
 
     h1 {
         font-family: JuliaMono-Medium;
+    }
+
+    .recent {
+        width: 100%;
+        max-width: 640px;
+        margin: 7rem auto 2rem;
+        padding: 0 20px;
+    }
+
+    .recent h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.05rem;
+    }
+
+    .history-button {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid #ddd;
+        font-size: 0.9rem;
+        font-weight: 400;
+        text-decoration: none;
+    }
+
+    .history-button:hover {
+        background-color: #f7f7f7;
+        color: inherit;
+    }
+
+    :global(.dark) .history-button {
+        border-color: #444;
+    }
+
+    :global(.dark) .history-button:hover {
+        background-color: #35373b;
     }
 
     .hover-image {
